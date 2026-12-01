@@ -140,7 +140,7 @@ function timeevo_tdvp_extend(H::MPO, psi0::MPS, time::Number;
     end
 
     for isub in 1:nsubdiv
-        isub <= done && continue
+        isub <= done && continue # check if the step where it was interrupted is bigger than the one in the file
         l1 = maxlinkdim(psi)
         t = @elapsed begin
             println("    Performing basis extension ...")

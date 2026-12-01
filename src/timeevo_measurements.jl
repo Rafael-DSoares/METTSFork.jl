@@ -86,14 +86,18 @@ function timeevo_tdvp_extend_measurements(
     # (nsubdiv + 1), segment 1 (up to nsubdiv + n_collapse) and segment 2, so that a resumed
     # run skips exactly the steps contained in the checkpoint
     tracker = checkpoint_tracker(checkpoint)
+    
     done = 0
+   
     state = resume_checkpoint(tracker)
+
     if !isnothing(state)
         psi, log_norm, done = state.psi, state.log_norm, state.step
         append!(times_meas, state.times)
         merge!(measurements, state.measurements)
         collapsed_state = state.collapsed_state
     end
+   
     save_step!(step) = checkpoint_step!(tracker, step, psi, log_norm;
         times=times_meas, measurements=measurements, collapsed_state=collapsed_state)
 

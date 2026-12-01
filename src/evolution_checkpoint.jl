@@ -158,10 +158,14 @@ checkpoint_step!(::Nothing, step, psi, log_norm; kwargs...) = nothing
 
 function checkpoint_step!(tracker::CheckpointTracker, step::Integer, psi::MPS, log_norm::Real; kwargs...)
     checkpoint = tracker.checkpoint
+    
     now = time()
+    
     longest_step_seconds[] = max(longest_step_seconds[], now - tracker.last_step_end)
 
     stop = checkpoint.deadline - now < 1.5 * longest_step_seconds[] + CHECKPOINT_STOP_MARGIN
+
+
     if stop || now - tracker.last_save >= checkpoint.interval
         t = @elapsed save_evolution_checkpoint(checkpoint, step, psi, log_norm; kwargs...)
         @printf("    Checkpoint after step %d written to %s, time: %.5f secs\n",
